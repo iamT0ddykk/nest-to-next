@@ -10,8 +10,8 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email" : "asddwq@gmail.com",
-  "password" : "111222"
+  "email" : "samuel123@gmail.com",
+  "password" : "123"
 }
 
 ### VER
@@ -23,9 +23,9 @@ POST {{baseUrl}}/user
 Content-Type: application/json
 
 {
-  "name" : "dd",
-  "email" : "asddwq@gmail.com",
-  "password" : "1243"
+  "name" : "samuel",
+  "email" : "samuel123@gmail.com",
+  "password" : "123"
 }
 
 ###
@@ -42,3 +42,8 @@ Authorization: Bearer {{acessToken}}
   "currentPassword" : "1",
   "newPassword" : "123456"
 }
+
+###
+DELETE {{baseUrl}}/user/me
+Content-Type: application/json
+Authorization: Bearer {{acessToken}}

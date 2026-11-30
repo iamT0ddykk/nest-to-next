@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   NotFoundException,
   Patch,
@@ -28,7 +29,7 @@ export class UserController {
   @Get('me')
   async getById(@Req() req: AuthenticRequest) {
     const user = await this.userService.findOneByOrFail({ id: req.user.id });
- 
+
     return new UserResponseDto(user);
   }
 
@@ -54,6 +55,14 @@ export class UserController {
     @Body() dto: UpdatePasswordDto,
   ) {
     const user = await this.userService.updatePassword(req.user.id, dto);
+
+    return new UserResponseDto(user);
+  }
+
+  @UseGuards(jwtAuthGuard)
+  @Delete('me')
+  async remove(@Req() req: AuthenticRequest) {
+    const user = await this.userService.remove(req.user.id);
 
     return new UserResponseDto(user);
   }

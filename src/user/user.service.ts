@@ -71,6 +71,14 @@ export class UserService {
     return this.userRepository.save(user);
   }
 
+  async remove(id: string) {
+    const user = await this.userRepository.findOneByOrFail({ id });
+
+    await this.userRepository.delete(user);
+
+    return user;
+  }
+
   async update(id: string, dto: UpdateUserDto) {
     if (!dto.email && !dto.name) {
       throw new BadRequestException('envie algo');
