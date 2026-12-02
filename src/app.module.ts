@@ -6,6 +6,8 @@ import { PostModule } from './post/post.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { commonModule } from './common/pipes/common.module.js';
+import { User } from './user/entities/user.entity.js';
+import { Post } from './post/entities/post.entity.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -26,8 +28,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     TypeOrmModule.forRoot({
       type: 'better-sqlite3',
       database: './db.sqlite',
-      synchronize: false,
-      autoLoadEntities: true,
+      synchronize: true,
+      //autoLoadEntities: true,
+      entities: [User, Post],
     }),
   ],
   controllers: [],
