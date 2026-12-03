@@ -16,7 +16,7 @@ import { jwtAuthGuard } from '../Auth/guards/jwt-auth.guard.js';
 import { AuthenticRequest } from '../types/authentic-request.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UpdatePasswordDto } from './dto/update-password.dto.js';
-import { UserResponseDto } from '../post/dto/user-response.dto.js';
+import { UserResponseDto } from './dto/user-response.dto.js';
 
 @Controller('user')
 export class UserController {
