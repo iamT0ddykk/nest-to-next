@@ -1,49 +1,140 @@
-@baseUrl = http://localhost:3000  
-###
-GET {{baseUrl}}
+@baseUrl = http://localhost:3000
+@jwtToken = {{authLogin.response.body.accessToken}}
 
+@postUuid = {{createPostOwned.response.body.id}}
+@postSlug = {{createPostOwned.response.body.slug}}
+@imagePath = {{uploadImage.response.body.url}}
+@imageUrl = {{baseUrl}}{{imagePath}}
 
-### LOGAR
-@acessToken = {{authLogin.response.body.acessToken}}
+@userNameForTesting = Luiz
+@userEmailForTesting = luiz@email.com
+@userPasswordForTesting = 123456
+@userNewPasswordForTesting = 123456
+
+# AUTH ########################################################################
+
+### Auth login
 # @name authLogin
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email" : "samuel123@gmail.com",
-  "password" : "123"
+  "email": "{{userEmailForTesting}}",
+  "password": "{{userPasswordForTesting}}"
 }
 
-### VER
-GET {{baseUrl}}/user/123
-Authorization: Bearer {{acessToken}}
+# USER ########################################################################
 
-### CRIAR
+### Create user
+# @name createUser
 POST {{baseUrl}}/user
 Content-Type: application/json
 
 {
-  "name" : "samuel",
-  "email" : "samuel123@gmail.com",
-  "password" : "123"
+  "name": "{{userNameForTesting}}",
+  "email": "{{userEmailForTesting}}",
+  "password": "{{userPasswordForTesting}}"
 }
 
-###
-GET {{baseUrl}}/user/me
+### Update user
+# @name updateUser
+PATCH {{baseUrl}}/user/me
 Content-Type: application/json
-Authorization: Bearer {{acessToken}}
-
-### update senha
-PATCH {{baseUrl}}/user/me/password
-Content-Type: application/json
-Authorization: Bearer {{acessToken}}
+Authorization: Bearer {{jwtToken}}
 
 {
-  "currentPassword" : "1",
-  "newPassword" : "123456"
+  "name": "{{userNameForTesting}}",
+  "email": "{{userEmailForTesting}}"
 }
 
-###
-DELETE {{baseUrl}}/user/me
+### Update user password
+# @name updateUserPassword
+PATCH {{baseUrl}}/user/me/password
 Content-Type: application/json
-Authorization: Bearer {{acessToken}}
+Authorization: Bearer {{jwtToken}}
+
+{
+  "currentPassword": "{{userPasswordForTesting}}",
+  "newPassword": "{{userNewPasswordForTesting}}"
+}
+
+### Read one user
+# @name readOneUser
+GET {{baseUrl}}/user/me
+Authorization: Bearer {{jwtToken}}
+
+### Delete one user
+# @name deleteOneUser
+DELETE {{baseUrl}}/user/me
+Authorization: Bearer {{jwtToken}}
+
+# POST ########################################################################
+
+### Create post owned
+# @name createPostOwned
+POST {{baseUrl}}/post/me
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "title": "Título do post",
+  "excerpt": "Excerto",
+  "content": "Conteúdo"
+}
+
+### Read all post public
+# @name readAllPostPublic
+GET {{baseUrl}}/post/
+
+### Read one post public
+# @name readOnePostPublic
+GET {{baseUrl}}/post/{{postSlug}}
+
+### Read all post owned
+# @name readAllPostOwned
+GET {{baseUrl}}/post/me
+Authorization: Bearer {{jwtToken}}
+
+### Read one post owned
+# @name readOnePostOwned
+GET {{baseUrl}}/post/me/{{postUuid}}
+Authorization: Bearer {{jwtToken}}
+
+### Update one post owned
+# @name updateOnePostOwned
+PATCH {{baseUrl}}/post/me/{{postUuid}}
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "title": "NOVO - Título do post",
+  "excerpt": "NOVO - Excerto",
+  "content": "NOVO - Conteúdo",
+  "published": true
+}
+
+### Delete one post owned
+# @name deleteOnePostOwned
+DELETE {{baseUrl}}/post/me/{{postUuid}}
+Authorization: Bearer {{jwtToken}}
+
+# UPLOAD ######################################################################
+
+### Upload Image
+# @name uploadImage
+POST {{baseUrl}}/upload
+Authorization: Bearer {{jwtToken}}
+Content-Type: multipart/form-data; boundary=----BryenFormBoundary
+
+------BryenFormBoundary
+Content-Disposition: form-data; name="file"; filename="exemplo.png"
+Content-Type: image/png
+
+< ../dev/images/sample-image.jpeg
+------BryenFormBoundary--
+
+### Read Image
+# @name readImage
+GET {{imageUrl}}
+
+###############################################################################
