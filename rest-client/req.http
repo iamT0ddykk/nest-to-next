@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-@jwtToken = {{authLogin.response.body.accessToken}}
+@jwtToken = {{authLogin.response.body.acessToken}}
 
 @postUuid = {{createPostOwned.response.body.id}}
 @postSlug = {{createPostOwned.response.body.slug}}
@@ -7,7 +7,7 @@
 @imageUrl = {{baseUrl}}{{imagePath}}
 
 @userNameForTesting = Luiz
-@userEmailForTesting = luiz@email.com
+@userEmailForTesting = luiza@email.com
 @userPasswordForTesting = 123456
 @userNewPasswordForTesting = 123456
 
@@ -78,7 +78,7 @@ Authorization: Bearer {{jwtToken}}
 
 {
   "title": "Título do post",
-  "excerpt": "Excerto",
+  "excerpt": "Excerto122344",
   "content": "Conteúdo"
 }
 

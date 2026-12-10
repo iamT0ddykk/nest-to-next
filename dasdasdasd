@@ -1,0 +1,59 @@
+[33mcommit b2a09f9d50f8d92dd33c327879ca6a118ca2d571[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Tue Dec 8 22:53:11 2026 -0300
+
+    post service/controller
+
+[33mcommit a3798ef81d8081ba8b92a9714098925e92782862[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Mon Dec 7 18:57:14 2026 -0300
+
+    post controller
+
+[33mcommit 54641284d276a0ec072426faf2cd187b9679a31e[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Thu Dec 3 16:49:00 2026 -0300
+
+    post dto
+
+[33mcommit 2d0a61165cc22f0efd3fd8734f61b97467274994[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Wed Dec 2 18:03:31 2026 -0300
+
+    post entity
+
+[33mcommit 2e6bf170de9cc71e6e1583be3085cbcfc31200d7[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Mon Nov 30 18:07:33 2026 -0300
+
+    delete
+
+[33mcommit 097920667aab42c53e75c14716a77f4f0ade005d[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Fri Nov 27 21:05:05 2026 -0300
+
+    get one user
+
+[33mcommit 273ed279657c55efda7ad9034e76d6732fdc8ddd[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Fri Nov 27 13:44:50 2026 -0300
+
+    updated password
+
+[33mcommit 5bf7fdcffe187728d6ae3abf0934fa46e5b6bccf[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Wed Nov 25 22:07:06 2026 -0300
+
+    update password
+
+[33mcommit 78751a15a08b33c043735b5a9f4b3e7dad00bcab[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Mon Nov 23 21:34:41 2026 -0300
+
+    colocar return
+
+[33mcommit 9b8a7326b682cf5a0c757fe46e432cfc386e4965[m
+Author: Sam <samu3lf3lixx@gmail.com>
+Date:   Thu Nov 19 21:55:50 2026 -0300
+
+    user response dto
