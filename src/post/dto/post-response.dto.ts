@@ -1,4 +1,4 @@
-import { Post } from "../entities/post.entity.js";
+import { Post } from '../entities/post.entity.js';
 
 export class PostResponseDto {
   readonly id: string;
@@ -10,6 +10,11 @@ export class PostResponseDto {
   readonly published: boolean;
   readonly createdAt: Date;
   readonly updatedAt: Date;
+  readonly author: {
+    id: string;
+    name: string;
+    email: string;
+  };
 
   constructor(post: Post) {
     this.id = post.id;
@@ -21,5 +26,14 @@ export class PostResponseDto {
     this.published = post.published;
     this.createdAt = post.createdAt;
     this.updatedAt = post.updatedAt;
+
+    this.author = {
+      id: post.author.id,
+      email: post.author.email,
+      name: post.author.name,
+    };
   }
 }
+
+//o constructor faz com que toda vez que a classe seja chamada os dados ja sejam separados
+//automaticamente

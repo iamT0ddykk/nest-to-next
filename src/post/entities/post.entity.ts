@@ -11,7 +11,7 @@ export class Post {
 
   @Column('text')
   content: string;
- 
+
   @Column()
   excerpt: string;
 
@@ -24,12 +24,12 @@ export class Post {
   @Column({ default: false })
   published: boolean;
 
-  @Column()
+  @Column({ default: Date.now() })
   createdAt: Date;
 
-  @Column()
+  @Column({ default: Date.now() })
   updatedAt: Date;
-  
-  @ManyToOne(()=> User)
-  author : User 
+
+  @ManyToOne(() => User)
+  author: User;
 }
