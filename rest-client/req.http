@@ -79,7 +79,8 @@ Authorization: Bearer {{jwtToken}}
 {
   "title": "Título do post",
   "excerpt": "Excerto122344",
-  "content": "Conteúdo"
+  "content": "Conteúdo",
+  
 }
 
 ### Read all post public
