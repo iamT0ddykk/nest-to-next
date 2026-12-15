@@ -1,4 +1,14 @@
-import { Controller, Post, Body, UseGuards, Req } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  UseGuards,
+  Req,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { PostService } from './post.service.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
 import { jwtAuthGuard } from '../Auth/guards/jwt-auth.guard.js';
@@ -16,6 +26,16 @@ export class PostController {
     @Body() createPostDto: CreatePostDto,
   ) {
     const post = await this.postService.create(createPostDto, req.user);
+    return new PostResponseDto(post);
+  }
+
+  @UseGuards(jwtAuthGuard)
+  @Get('me/:id')
+  async findOneOwned(
+    @Req() req: AuthenticatedRequest,
+    @Param('id', ParseIntPipe) id: string,
+  ) {
+    const post = await this.postService.findOneOwnedOrFail({ id }, req.user);
     return new PostResponseDto(post);
   }
 }

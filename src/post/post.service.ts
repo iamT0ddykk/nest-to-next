@@ -5,6 +5,7 @@ import { CreatePostDto } from './dto/create-post.dto.js';
 import { User } from '../user/entities/user.entity.js';
 import { Post } from './entities/post.entity.js';
 import { createSlugFromText } from '../common/utils/create-slug-from-text.js';
+import { NotFoundError } from 'rxjs';
 
 @Injectable()
 export class PostService {
@@ -14,6 +15,47 @@ export class PostService {
     @InjectRepository(Post)
     private readonly postRepository: Repository<Post>,
   ) {}
+
+  async findOne(postData: Partial<Post>) {
+    const post = await this.postRepository.findOne({
+      relations: { author: true },
+      where: postData,
+    });
+
+    return post;
+  }
+
+  async findOneOrFail(postData: Partial<Post>) {
+    const post = await this.findOne(postData);
+
+    if (!post) {
+      throw new NotFoundError('O post nao existe');
+    }
+
+    return post;
+  }
+
+  async findOneOwned(postData: Partial<Post>, author: User) {
+    const post = await this.postRepository.findOne({
+      relations: { author: true },
+      where: {
+        ...postData,
+        author: { id: author.id },
+      },
+    });
+
+    return post;
+  }
+
+  async findOneOwnedOrFail(postData: Partial<Post>, author: User) {
+    const post = await this.findOneOwned(postData, author);
+
+    if (!post) {
+      throw new NotFoundError('O post nao existe');
+    }
+
+    return post;
+  }
 
   async create(dto: CreatePostDto, author: User) {
     const post = this.postRepository.create({

@@ -77,10 +77,10 @@ Content-Type: application/json
 Authorization: Bearer {{jwtToken}}
 
 {
-  "title": "Título do post",
+  "title": "Título do postaaa",
   "excerpt": "Excerto122344",
   "content": "Conteúdo",
-  
+  "coverImageUrl" : "https://localhost"
 }
 
 ### Read all post public
@@ -93,7 +93,7 @@ GET {{baseUrl}}/post/{{postSlug}}
 
 ### Read all post owned
 # @name readAllPostOwned
-GET {{baseUrl}}/post/me
+GET {{baseUrl}}/post/me/{{postUuid}}
 Authorization: Bearer {{jwtToken}}
 
 ### Read one post owned
