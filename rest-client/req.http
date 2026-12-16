@@ -77,7 +77,7 @@ Content-Type: application/json
 Authorization: Bearer {{jwtToken}}
 
 {
-  "title": "Título do postaaa",
+  "title": "novo post legal",
   "excerpt": "Excerto122344",
   "content": "Conteúdo",
   "coverImageUrl" : "https://localhost"
@@ -93,8 +93,14 @@ GET {{baseUrl}}/post/{{postSlug}}
 
 ### Read all post owned
 # @name readAllPostOwned
-GET {{baseUrl}}/post/me/{{postUuid}}
+GET {{baseUrl}}/post/me
 Authorization: Bearer {{jwtToken}}
+
+###!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! delete all post owned
+# @name deleteAllPostOwned
+DELETE {{baseUrl}}/post/me
+Authorization: Bearer {{jwtToken}}
+
 
 ### Read one post owned
 # @name readOnePostOwned

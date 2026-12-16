@@ -57,6 +57,24 @@ export class PostService {
     return post;
   }
 
+  async findAllOwned(author: User) {
+    const posts = this.postRepository.find({
+      where: { author: { id: author.id } },
+      order: {
+        createdAt: 'DESC', //mais novo vem em cima
+      },
+      relations: { author: true },
+    });
+
+    return posts;
+  }
+  async deleteAllOwned(author: User) {
+    const posts = this.postRepository.delete({
+      author: { id: author.id },
+    });
+
+    return posts;
+  }
   async create(dto: CreatePostDto, author: User) {
     const post = this.postRepository.create({
       slug: createSlugFromText(dto.title),

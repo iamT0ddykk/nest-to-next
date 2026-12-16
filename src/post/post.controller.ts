@@ -8,6 +8,7 @@ import {
   Param,
   ParseUUIDPipe,
   ParseIntPipe,
+  Delete,
 } from '@nestjs/common';
 import { PostService } from './post.service.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
@@ -37,5 +38,18 @@ export class PostController {
   ) {
     const post = await this.postService.findOneOwnedOrFail({ id }, req.user);
     return new PostResponseDto(post);
+  }
+
+  @UseGuards(jwtAuthGuard)
+  @Get('me')
+  async findAllOwned(@Req() req: AuthenticatedRequest) {
+    const posts = await this.postService.findAllOwned(req.user);
+    return posts;
+  }
+
+  @UseGuards(jwtAuthGuard)
+  @Delete('me')
+  async deleteAllOwned(@Req() req: AuthenticatedRequest) {
+    const posts = await this.postService.deleteAllOwned(req.user);
   }
 }
