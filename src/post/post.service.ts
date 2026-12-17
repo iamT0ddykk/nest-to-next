@@ -6,6 +6,7 @@ import { User } from '../user/entities/user.entity.js';
 import { Post } from './entities/post.entity.js';
 import { createSlugFromText } from '../common/utils/create-slug-from-text.js';
 import { NotFoundError } from 'rxjs';
+import { UpdatePostDto } from './dto/update-post.dto.js';
 
 @Injectable()
 export class PostService {
@@ -96,5 +97,21 @@ export class PostService {
       });
 
     return created;
+  }
+
+  async update(postData: Partial<Post>, dto: UpdatePostDto, author: User) {
+    if (Object.keys(dto).length === 0) {
+      throw new BadRequestException('voce nao mandou nada para ser atualizado');
+    }
+
+    const post = await this.findOneOwnedOrFail(postData, author);
+
+    post.title = dto.title ?? post.title;
+    post.content = dto.content ?? post.content;
+    post.excerpt = dto.excerpt ?? post.excerpt;
+    post.coverImageUrl = dto.coverImageUrl ?? post.coverImageUrl;
+    post.published = dto.published ?? post.published;
+
+    return post;
   }
 }

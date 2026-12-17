@@ -9,12 +9,14 @@ import {
   ParseUUIDPipe,
   ParseIntPipe,
   Delete,
+  Patch,
 } from '@nestjs/common';
 import { PostService } from './post.service.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
 import { jwtAuthGuard } from '../Auth/guards/jwt-auth.guard.js';
 import { AuthenticatedRequest } from '../Auth/types/authenticated-request.js';
 import { PostResponseDto } from './dto/post-response.dto.js';
+import { UpdatePostDto } from './dto/update-post.dto.js';
 
 @Controller('post')
 export class PostController {
@@ -51,5 +53,16 @@ export class PostController {
   @Delete('me')
   async deleteAllOwned(@Req() req: AuthenticatedRequest) {
     const posts = await this.postService.deleteAllOwned(req.user);
+  }
+
+  @UseGuards(jwtAuthGuard)
+  @Patch('me/:id')
+  async update(
+    @Req() req: AuthenticatedRequest,
+    @Body() Dto: UpdatePostDto,
+    @Param('id', ParseIntPipe) id: string,
+  ) {
+    const post = await this.postService.update({ id }, Dto, req.user);
+    return new PostResponseDto(post);
   }
 }
