@@ -122,7 +122,7 @@ Authorization: Bearer {{jwtToken}}
 
 ### Delete one post owned
 # @name deleteOnePostOwned
-DELETE {{baseUrl}}/post/me/{{postUuid}}
+DELETE {{baseUrl}}/post/me/1
 Authorization: Bearer {{jwtToken}}
 
 # UPLOAD ######################################################################

@@ -65,4 +65,15 @@ export class PostController {
     const post = await this.postService.update({ id }, Dto, req.user);
     return new PostResponseDto(post);
   }
+
+  @UseGuards(jwtAuthGuard)
+  @Delete('me/:id')
+  async remove(
+    @Req() req: AuthenticatedRequest,
+    @Param('id', ParseIntPipe) id: string,
+  ) {
+    const post = await this.postService.remove({ id }, req.user);
+
+    return new PostResponseDto(post);
+  }
 }

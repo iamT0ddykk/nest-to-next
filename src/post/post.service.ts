@@ -114,4 +114,15 @@ export class PostService {
 
     return post;
   }
+
+  async remove(postData: Partial<Post>, author: User) {
+    const post = await this.findOneOrFail(postData);
+
+    await this.postRepository.delete({
+      ...postData,
+      author: author,
+    });
+
+    return post;
+  }
 }
