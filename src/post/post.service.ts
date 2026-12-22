@@ -69,6 +69,7 @@ export class PostService {
 
     return posts;
   }
+
   async deleteAllOwned(author: User) {
     const posts = this.postRepository.delete({
       author: { id: author.id },
@@ -124,5 +125,17 @@ export class PostService {
     });
 
     return post;
+  }
+
+  async findAll(postData: Partial<Post>) {
+    const posts = this.postRepository.find({
+      where: postData,
+      order: {
+        createdAt: 'DESC', //mais novo vem em cima
+      },
+      relations: { author: true },
+    });
+
+    return posts;
   }
 }

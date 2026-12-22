@@ -10,6 +10,7 @@ import {
   ParseIntPipe,
   Delete,
   Patch,
+  BadRequestException,
 } from '@nestjs/common';
 import { PostService } from './post.service.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
@@ -72,8 +73,26 @@ export class PostController {
     @Req() req: AuthenticatedRequest,
     @Param('id', ParseIntPipe) id: string,
   ) {
+    if (!id) {
+      throw new BadRequestException('O id nao pode ser nulo');
+    }
+
     const post = await this.postService.remove({ id }, req.user);
 
     return new PostResponseDto(post);
+  }
+
+  @Get(':slug')
+  async findOnePublic(@Param('slug') slug: string) {
+    const post = await this.postService.findOneOrFail({
+      slug,
+      published: true,
+    });
+    return new PostResponseDto(post);
+  }
+
+  @Get()
+  async findAllPublic() {
+    return await this.postService.findAll({ published: true });
   }
 }
