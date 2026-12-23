@@ -8,6 +8,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { commonModule } from './common/pipes/common.module.js';
 import { User } from './user/entities/user.entity.js';
 import { Post } from './post/entities/post.entity.js';
+import { UploadController } from './upload/upload.controller.js';
+import { UploadModule } from './upload/upload.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -32,8 +34,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       //autoLoadEntities: true,
       entities: [User, Post],
     }),
+    UploadModule,
   ],
-  controllers: [],
+  controllers: [UploadController],
   providers: [],
 })
 export class AppModule {}
