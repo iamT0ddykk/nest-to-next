@@ -93,6 +93,7 @@ export class PostController {
 
   @Get()
   async findAllPublic() {
-    return await this.postService.findAll({ published: true });
+    const posts = await this.postService.findAll({ published: true });
+    return posts.map((post) => new PostResponseDto(post));
   }
 }

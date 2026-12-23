@@ -81,7 +81,6 @@ Authorization: Bearer {{jwtToken}}
   "excerpt": "Excerto122344",
   "content": "Conteúdo",
   "coverImageUrl" : "https://localhost"
-
 }
 
 ### Read all post public

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 4,
+    "title": "novo post legal",
+    "content": "Conteúdo",
+    "excerpt": "Excerto122344",
+    "slug": "novo-post-legal-ggyu9s",
+    "coverImageUrl": "https://localhost",
+    "published": 0,
+    "createdAt": 1797965014942,
+    "updatedAt": 1797965014942,
+    "authorId": "5c037f75-993f-46f0-a086-7db33a1fa46b"
+  },
+  {
+    "id": 5,
+    "title": "novo post legal",
+    "content": "Conteúdo",
+    "excerpt": "Excerto122344",
+    "slug": "novo-post-legal-84n3cd",
+    "coverImageUrl": "https://localhost",
+    "published": 0,
+    "createdAt": 1797965014942,
+    "updatedAt": 1797965014942,
+    "authorId": "5c037f75-993f-46f0-a086-7db33a1fa46b"
+  },
+  {
+    "id": 6,
+    "title": "novo post legal",
+    "content": "Conteúdo",
+    "excerpt": "Excerto122344",
+    "slug": "novo-post-legal-omqfxy",
+    "coverImageUrl": "https://localhost",
+    "published": 0,
+    "createdAt": 1797965014942,
+    "updatedAt": 1797965014942,
+    "authorId": "5c037f75-993f-46f0-a086-7db33a1fa46b"
+  }
+]

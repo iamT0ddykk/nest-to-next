@@ -113,7 +113,7 @@ export class PostService {
     post.coverImageUrl = dto.coverImageUrl ?? post.coverImageUrl;
     post.published = dto.published ?? post.published;
 
-    return post;
+    return this.postRepository.save(post);
   }
 
   async remove(postData: Partial<Post>, author: User) {
