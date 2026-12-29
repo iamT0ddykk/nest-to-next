@@ -10,6 +10,7 @@ import { User } from './user/entities/user.entity.js';
 import { Post } from './post/entities/post.entity.js';
 import { UploadController } from './upload/upload.controller.js';
 import { UploadModule } from './upload/upload.module.js';
+import { UploadService } from './upload/upload.service.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -27,6 +28,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    UploadModule,
+
     TypeOrmModule.forRoot({
       type: 'better-sqlite3',
       database: './db.sqlite',
@@ -34,9 +37,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       //autoLoadEntities: true,
       entities: [User, Post],
     }),
-    UploadModule,
   ],
   controllers: [UploadController],
-  providers: [],
+  providers: [UploadService],
 })
 export class AppModule {}
