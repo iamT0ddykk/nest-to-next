@@ -1,9 +1,16 @@
 import { Module } from '@nestjs/common';
-import { UploadService } from './upload.service.js';
-import { UploadController } from './upload.controller.js';
+import { MulterModule } from '@nestjs/platform-express';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 @Module({
-  providers: [UploadService],
-  controllers: [UploadController],
+  imports: [
+    MulterModule.register({
+      dest: resolve(__dirname, '..', '..', 'uploads'),
+    }),
+  ],
 })
 export class UploadModule {}
