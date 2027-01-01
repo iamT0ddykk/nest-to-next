@@ -2,8 +2,8 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { fileTypeFromBuffer } from 'file-type';
 import { existsSync, mkdirSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { NotFoundError } from 'rxjs';
 import { generateRandomSfx } from '../common/utils/generate-random-sfx.js';
+import { NotFoundError } from 'rxjs';
 
 @Injectable()
 export class UploadService {
@@ -30,7 +30,7 @@ export class UploadService {
     }
 
     const today = new Date().toISOString().split('T')[0];
-    const uploadPath = resolve(__dirname, '..', '..', 'uploads', today);
+    const uploadPath = resolve(process.cwd(), 'uploads', today);
 
     if (!existsSync(uploadPath)) {
       mkdirSync(uploadPath, { recursive: true });

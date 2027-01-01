@@ -11,6 +11,8 @@ import { Post } from './post/entities/post.entity.js';
 import { UploadController } from './upload/upload.controller.js';
 import { UploadModule } from './upload/upload.module.js';
 import { UploadService } from './upload/upload.service.js';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { resolve } from 'node:path';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -29,6 +31,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       isGlobal: true,
     }),
     UploadModule,
+    ServeStaticModule.forRoot({
+      rootPath: resolve(process.cwd(), 'uploads'),
+      serveRoot: '/uploads',
+    }),
 
     TypeOrmModule.forRoot({
       type: 'better-sqlite3',
